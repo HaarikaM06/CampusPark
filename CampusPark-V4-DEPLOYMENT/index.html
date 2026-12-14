@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CampusPark – Smart Parking System</title>
+<meta name="claude:search" content="CampusPark smart campus parking dashboard with clear parking availability, reservations, analytics, and student portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css"></head><body><div class="w">
+<header><div><h1>Campus<span>Park</span></h1><div class="sub">Smart parking for the campus · 🚗 cars &amp; 🏍️ bikes · demo clock <b id="clk"></b></div></div>
+<div class="header-actions">
+<button class="tb icon-btn" id="th" type="button" aria-label="Switch to dark mode" title="Switch theme"><span id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">Dark mode</span></button>
+<a class="tb" href="/portal.html"><span aria-hidden="true">🎓</span> Student portal</a><a class="tb" href="/admin"><span aria-hidden="true">⚙️</span> Admin</a>
+</div></header>
+<input type="checkbox" id="sim" checked hidden><div class="kp" id="kp"></div>
+<nav id="nav"></nav>
+
+<section id="p-live"><div class="g"><div id="zones"></div>
+<div><div class="c"><h2>✨ Ask the assistant</h2><input id="aiin" placeholder="e.g. EV spot for my scooter near library"><button class="btn" id="ai">Ask</button><div class="msg" id="aiout">Try: “How full is the library for cars?”</div></div><div class="c" style="margin-top:12px"><h2>Find me a spot</h2>
+<label>Vehicle</label><select id="vh"><option value="4w">🚗 Car (4-wheeler)</option><option value="2w">🏍️ Bike / scooter (2-wheeler)</option></select><label>Slot type</label><select id="ty"><option value="std">Standard</option><option value="ev">EV charging</option><option value="acc">Accessible</option></select>
+<label>Going to</label><select id="zn"></select>
+<button class="btn" id="go">Suggest a slot</button><div class="msg" id="gm">This only suggests a slot. Reservations are made in the Student Portal and hold the slot for 10 minutes.</div></div>
+<div class="c" style="margin-top:12px"><h2>Selected slot</h2><div id="sel" class="sub">Tap any slot on the map.</div></div></div></div>
+<div class="c map-help"><h2>How to read the parking map</h2><div class="lg"><span><u style="background:var(--ok)"></u>Available — tap to select</span><span><u style="background:var(--hold)"></u>Reserved</span><span><u style="background:var(--bad)"></u>Occupied</span><span><u style="background:var(--mu)"></u>Unavailable</span><span>👤 Booked in the Student Portal</span><span>⚡ EV charging</span><span>♿ Accessible</span></div><p class="sub">Each card shows one parking area. Car and bike spaces are shown separately. Select a space to see its details.</p><p class="sub">Demo mode: cars without 👤 are demo traffic. 👤 slots are real bookings made in the Student Portal.</p></div>
+<div class="c"><h2>Live activity</h2><div class="log" id="log"></div></div></section>
+
+<section id="p-3d" class="hide"><div class="c"><h2>3D live view</h2><canvas id="cv" style="width:100%;height:auto;display:block"></canvas><div class="lg"><span>Cars drive in from the entry gate and leave through the exit</span><span>Blue student · Teal staff · Orange visitor</span><span>Pulsing amber = reserved slot</span></div></div></section>
+<section id="p-ana" class="hide"><div class="c"><h2>Occupancy by zone</h2><div id="an"></div></div>
+<div class="c" style="margin-top:12px"><h2>🔮 Forecast: next 6 hours (learned from history)</h2><div id="fc"></div></div><div class="c" style="margin-top:12px"><h2>Today’s numbers</h2><div id="an2"></div></div><div class="c" style="margin-top:12px"><h2>🗄️ Database</h2><div id="db"></div></div></section>
+
+</div>
+<script type="module" src="js/app.js"></script></body></html>
